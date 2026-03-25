@@ -1,0 +1,66 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+    background-color: #000; /* Esto crea los bordes negros automáticos */
+    overflow: hidden;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+}
+
+video {
+    /* Mantenemos el tamaño al 100% del contenedor */
+    width: 100%;
+    height: 100%;
+    
+    /* CAMBIO CLAVE: 'contain' mantiene la proporción 9:16 original.
+       En PC, al ser la pantalla ancha, el video se centrará 
+       y dejará los lados negros. En móvil, llenará el alto. */
+    object-fit: contain; 
+    
+    position: relative;
+    z-index: 1;
+}
+
+/* Botón flotante adaptado */
+.control-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 20;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Para que el botón no se pierda en los bordes negros en PC, 
+   podemos centrarlo un poco más si la pantalla es muy ancha */
+@media (min-width: 1024px) {
+    .control-btn {
+        bottom: 40px;
+        right: calc(50% - 250px); /* Ejemplo para acercarlo al video en PC */
+    }
+}

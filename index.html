@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ROOM 501 - Preview</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="video-wrapper">
+        <video id="mainVideo" autoplay muted loop playsinline>
+            <source src="./src/ROOM501.mp4" type="video/mp4">
+            Tu navegador no soporta video.
+        </video>
+
+        <button id="muteToggle" class="control-btn">
+            <span id="muteIcon">🔇</span>
+        </button>
+    </div>
+
+    <script>
+        const v = document.getElementById('mainVideo');
+        const btn = document.getElementById('muteToggle');
+        const icon = document.getElementById('muteIcon');
+
+        btn.addEventListener('click', () => {
+            v.muted = !v.muted;
+            icon.innerText = v.muted ? "🔇" : "🔊";
+        });
+    </script>
+</body>
+</html>
